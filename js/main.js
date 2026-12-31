@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', initAcervo);
   if(btn) btn.addEventListener('click',function(){
     v.muted=!v.muted;
     if(!v.muted){ v.currentTime=0; v.play(); }
-    btn.textContent=v.muted?'🔇 Ativar som':'🔊 Som ativado';
+    btn.textContent=v.muted?'Ativar som':'Som ativado';
     btn.setAttribute('aria-pressed',String(!v.muted));
   });
 })();
@@ -108,3 +108,11 @@ document.addEventListener('DOMContentLoaded', initAcervo);
     });
   });
 })();
+
+// Ano corrente no rodapé e total do acervo na faixa da home
+document.addEventListener('DOMContentLoaded', function(){
+  var y=String(new Date().getFullYear());
+  document.querySelectorAll('.ano-atual').forEach(function(el){ el.textContent=y; });
+  var tot=document.querySelector('.acervo-total');
+  if(tot){ fetch('data/edicoes.json').then(function(r){return r.json();}).then(function(d){ if(d&&d.length) tot.textContent=d.length; }).catch(function(){}); }
+});
